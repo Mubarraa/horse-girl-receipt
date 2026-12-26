@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Horse Girl Receipt 2026</title>
+  <meta name="description" content="Your horse texts you a few questions and prints your 2026 horse girl receipt, rosette included.">
+  <meta name="theme-color" content="#fbf1e4">
+  <meta property="og:title" content="Horse Girl Receipt 2026">
+  <meta property="og:description" content="Get your 2026 horse girl receipt. Rosette included.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐴</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Nunito:wght@400;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Start -->
+  <section id="screen-start" class="screen active">
+    <div class="hero-emoji" aria-hidden="true">🐴</div>
+    <p class="eyebrow" id="start-eyebrow">2026 edition</p>
+    <h1 id="start-title">Horse Girl Receipt</h1>
+    <p class="tagline">Your horse has a few questions. Then it prints your year in hay, carrots and emotional damage.</p>
+    <h2 class="start-q" id="start-question">Rider or horse lover from afar?</h2>
+    <div class="path-buttons" id="path-buttons"></div>
+    <p class="fineprint">No login. Nothing leaves your phone.</p>
+  </section>
+
+  <!-- 2. Chat -->
+  <section id="screen-chat" class="screen">
+    <header class="chat-head">
+      <button class="back" id="chat-back" type="button" aria-label="Start over">‹</button>
+      <div class="avatar" aria-hidden="true">🐴</div>
+      <div>
+        <div class="chat-name" id="chat-name">Your Horse 🐴</div>
+        <div class="chat-status" id="chat-status">online</div>
+      </div>
+    </header>
+    <div class="messages" id="messages" aria-live="polite"></div>
+    <div class="reply" id="reply"></div>
+  </section>
+
+  <!-- 3. Result -->
+  <section id="screen-result" class="screen">
+    <h2 class="result-title">Your receipt 🧾</h2>
+
+    <div class="card-frame" id="card-frame">
+      <div class="card" id="card">
+        <img class="card-bg" id="card-bg" alt="">
+        <div class="card-tint"></div>
+
+        <div class="door">
+          <div class="plank"></div><div class="plank"></div><div class="plank"></div><div class="plank"></div><div class="plank"></div>
+          <div class="door-sill"></div>
+          <div class="plate">
+            <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+            <div class="plate-stall" id="plate-stall">STALL 07</div>
+            <div class="plate-name" id="plate-name">Biscuit</div>
+            <div class="plate-rider" id="plate-rider">RIDER · YOU</div>
+          </div>
+        </div>
+
+        <div class="receipt">
+          <img class="zig" id="zig-top" alt="">
+          <div class="paper">
+            <div class="r-title" id="r-title">HORSE GIRL RECEIPT 2026</div>
+            <div class="r-center" id="r-store"></div>
+            <div class="r-center" id="r-meta"></div>
+            <div class="r-center" id="r-cashier"></div>
+            <div class="r-rule"></div>
+            <div id="r-lines"></div>
+            <div class="r-rule"></div>
+            <div class="r-line r-total" id="r-total"></div>
+            <div class="r-rule"></div>
+            <div class="r-bottom">
+              <div class="r-footer" id="r-footer"></div>
+              <div class="barcode" id="barcode"></div>
+            </div>
+          </div>
+          <img class="zig" id="zig-bottom" alt="">
+        </div>
+
+        <img class="rosette" id="rosette" alt="">
+        <div class="card-handle" id="card-handle">@ragallops</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="download" type="button">⬇️ Download image</button>
+      <button class="btn" id="share" type="button" hidden>📤 Share</button>
+      <label class="btn" for="photo-input">📷 Add horse photo</label>
+      <input type="file" id="photo-input" accept="image/*" hidden>
+      <button class="btn" id="photo-remove" type="button" hidden>✖️ Remove photo</button>
+      <button class="btn" id="new-footer" type="button">🔁 New footer</button>
+      <button class="btn" id="restart" type="button">↩️ Start over</button>
+    </div>
+    <p class="fineprint">Your photo stays on your device. It's never uploaded.</p>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
