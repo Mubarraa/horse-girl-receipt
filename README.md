@@ -109,6 +109,8 @@ python3 -m http.server 8000
 
 The repo includes a `.nojekyll` file so GitHub serves the files as they are.
 
+**After you change a file**, bump the `?v=` number on the `style.css`, `config.js` and `app.js` links in `index.html` (e.g. `?v=4` → `?v=5`). GitHub Pages lets browsers cache files for 10 minutes. Without the bump, visitors can get a new `index.html` mixed with an old cached script.
+
 ---
 
 ## Notes
