@@ -516,6 +516,11 @@
     const score = totalScore();
     const rank = rankFor(score);
     receiptLine("TOTAL", `${score} PTS`, $("#r-total"));
+    $("#r-rank-label").textContent = `★ YOUR ${C.year} TITLE ★`;
+    const title = $("#r-rank-title");
+    title.textContent = rank.title;
+    title.style.color = shade(rank.color, -0.3); // darkened so yellow still reads on paper
+    fitText(title, 24, 12);
     $("#r-footer").textContent = state.footer;
     $("#card-handle").textContent = C.handle;
     drawBarcode(order + horse);
@@ -659,10 +664,10 @@
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.font = '700 6.5px "Courier Prime", monospace';
-    ctx.fillText(`★ ${C.year} ★`, cx, cy - 24);
-    ctx.fillText(`${score} PTS`, cx, cy + 25);
+    ctx.fillText(`★ ${C.year} ★`, cx, cy - 27);
+    ctx.fillText(`${score} PTS`, cx, cy + 28);
     const fam = '"Playfair Display", Georgia, serif';
-    const { size, lines } = wrapToFit(ctx, rank.title.toUpperCase(), 56, 3, 11, 6, fam);
+    const { size, lines } = wrapToFit(ctx, rank.title.toUpperCase(), 64, 3, 14, 7, fam);
     ctx.font = `900 ${size}px ${fam}`;
     ctx.fillStyle = dark;
     const lh = size * 1.08;
