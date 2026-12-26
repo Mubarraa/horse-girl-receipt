@@ -7,6 +7,7 @@
    ---------------
    text    free text input.   Optional: placeholder, maxLength, showNameButton
    number  whole-number input. Score with points: { per, max }
+           Optional quick: [0, 5, 10] adds tap-to-answer chips above the input
    choice  tap buttons.        Each option: { label, receipt, points, reply }
 
    Common fields
@@ -54,19 +55,23 @@ window.RECEIPT_CONFIG = {
         {
           id: "barnHours", type: "number", receipt: "BARN HRS/WEEK", unit: "HRS",
           ask: "how many hours a week are you at the barn?",
-          placeholder: "hours per week", points: { per: 2, max: 80 },
+          placeholder: "or type hours", points: { per: 2, max: 80 }, quick: [2, 5, 10, 20, 40],
           reply: (n) => n >= 20 ? "so you live here. noted." : n >= 8 ? "respectable. you may stay." : "i get lonely you know 😔"
         },
         {
-          id: "carrots", type: "number", receipt: "CARROTS GIVEN", unit: "🥕",
+          id: "carrots", type: "choice", receipt: "CARROTS GIVEN",
           ask: "how many carrots have you given {horseName} this year? be honest",
-          placeholder: "carrots", points: { per: 0.2, max: 40 },
-          reply: (n) => n >= 200 ? "carrot queen behaviour 👑" : n >= 50 ? "acceptable. barely." : "that number is a crime"
+          options: [
+            { label: "Under 50 🥲", receipt: "<50 🥕", points: 5, reply: "that number is a crime" },
+            { label: "50–200", receipt: "50-200 🥕", points: 15, reply: "acceptable. barely." },
+            { label: "200–500", receipt: "200-500 🥕", points: 30, reply: "carrot queen behaviour 👑" },
+            { label: "I AM the carrot supplier", receipt: "ALL OF THEM", points: 40, reply: "marry me (platonically)" }
+          ]
         },
         {
           id: "falls", type: "number", receipt: "TIMES FELL OFF",
           ask: "how many times did you fall off this year? i won't tell anyone",
-          placeholder: "falls", points: { per: 8, max: 80 },
+          placeholder: "or type a number", points: { per: 8, max: 80 }, quick: [0, 1, 3, 5, 10],
           reply: (n) => n === 0 ? "liar. or very boring." : n >= 5 ? "gravity: " + n + ", you: 0 🫡" : "character building ✨"
         },
         {
@@ -151,7 +156,7 @@ window.RECEIPT_CONFIG = {
         {
           id: "saidWant", type: "number", receipt: "SAID \"I WANT A HORSE\"", unit: "X",
           ask: "how many times did you say \"i want a horse\" this year?",
-          placeholder: "times", points: { per: 1, max: 80 },
+          placeholder: "or type a number", points: { per: 1, max: 80 }, quick: [1, 10, 50, 100, 365],
           reply: (n) => n >= 100 ? "the universe heard you. probably." : n >= 20 ? "manifesting era 🕯️" : "say it more. louder."
         },
         {
@@ -196,6 +201,72 @@ window.RECEIPT_CONFIG = {
         { min: 165, title: "Spiritually Owns A Horse",  color: "#7a3d9e" }
       ]
     }
+  },
+
+  // Receipt card themes (first one is the default). Each var is a CSS value.
+  themes: [
+    {
+      id: "barn", name: "Classic Barn", swatch: "linear-gradient(135deg,#8d5c36 50%,#f3d98a 50%)",
+      vars: {
+        "--card-bg": "linear-gradient(165deg,#f7d3da 0%,#f6e5cd 55%,#e8d0b2 100%)",
+        "--plank": "linear-gradient(90deg,#4a2c18 0%,#7a4c2c 7%,#8d5c36 50%,#74472a 93%,#4a2c18 100%)",
+        "--sill": "#2e1b0f",
+        "--plate": "linear-gradient(160deg,#8f6c1e 0%,#f3d98a 22%,#c79b3a 45%,#f6e3a1 62%,#a57b25 82%,#7a5814 100%)",
+        "--plate-edge": "#6b4e12", "--plate-ink": "#3b2905",
+        "--paper": "#fffdf5", "--ink": "#2b1d0e", "--faint": "#a08b75", "--handle": "#3b2416"
+      }
+    },
+    {
+      id: "pink", name: "Pink Pony Club", swatch: "linear-gradient(135deg,#f191b5 50%,#f7cfc2 50%)",
+      vars: {
+        "--card-bg": "linear-gradient(165deg,#ffd1e3 0%,#ffe9f2 50%,#f9c3d9 100%)",
+        "--plank": "linear-gradient(90deg,#c9527f 0%,#e77fa6 7%,#f191b5 50%,#e27aa1 93%,#c9527f 100%)",
+        "--sill": "#a63d66",
+        "--plate": "linear-gradient(160deg,#a8665a 0%,#f7cfc2 22%,#c98a7a 45%,#fbe1d8 62%,#b5766a 82%,#8a4d42 100%)",
+        "--plate-edge": "#7a4038", "--plate-ink": "#4a1f1a",
+        "--paper": "#fff7fa", "--ink": "#5a1f3a", "--faint": "#d79ab5", "--handle": "#8a2c55"
+      }
+    },
+    {
+      id: "midnight", name: "Midnight Show", swatch: "linear-gradient(135deg,#1b2340 50%,#e6e9ee 50%)",
+      vars: {
+        "--card-bg": "linear-gradient(165deg,#1b2340 0%,#2a3563 55%,#121831 100%)",
+        "--plank": "linear-gradient(90deg,#0d1226 0%,#1d2647 7%,#263159 50%,#1b2444 93%,#0d1226 100%)",
+        "--sill": "#070a17",
+        "--plate": "linear-gradient(160deg,#7d838c 0%,#f2f4f7 22%,#a9b0ba 45%,#ffffff 62%,#8c939d 82%,#5f656e 100%)",
+        "--plate-edge": "#4a4f57", "--plate-ink": "#1f2329",
+        "--paper": "#fbf8ef", "--ink": "#1b2340", "--faint": "#8e93a8", "--handle": "#f3d98a"
+      }
+    },
+    {
+      id: "hunt", name: "Hunt Club", swatch: "linear-gradient(135deg,#2d5a3a 50%,#f3d98a 50%)",
+      vars: {
+        "--card-bg": "linear-gradient(165deg,#d9e3cf 0%,#eee6cf 55%,#c9d4b8 100%)",
+        "--plank": "linear-gradient(90deg,#16301f 0%,#24492f 7%,#2d5a3a 50%,#22452c 93%,#16301f 100%)",
+        "--sill": "#0d1d12",
+        "--plate": "linear-gradient(160deg,#8f6c1e 0%,#f3d98a 22%,#c79b3a 45%,#f6e3a1 62%,#a57b25 82%,#7a5814 100%)",
+        "--plate-edge": "#6b4e12", "--plate-ink": "#3b2905",
+        "--paper": "#fffdf5", "--ink": "#1d2e22", "--faint": "#93a08f", "--handle": "#1d3a26"
+      }
+    },
+    {
+      id: "holo", name: "Holo Pony", swatch: "linear-gradient(135deg,#c7b8ff,#ffd6f5,#b9f3ff)",
+      vars: {
+        "--card-bg": "linear-gradient(165deg,#c7b8ff 0%,#ffd6f5 40%,#b9f3ff 75%,#e5d4ff 100%)",
+        "--plank": "linear-gradient(90deg,#8e7cc3 0%,#b7a6f0 7%,#c8b9ff 50%,#ad9be8 93%,#8e7cc3 100%)",
+        "--sill": "#6c5aa8",
+        "--plate": "linear-gradient(135deg,#ffd6f5 0%,#c7f0ff 25%,#e8d4ff 50%,#fff3c4 75%,#ffc9e8 100%)",
+        "--plate-edge": "#9d86d9", "--plate-ink": "#3d2a78",
+        "--paper": "#fffcff", "--ink": "#3d2a78", "--faint": "#b6a5e6", "--handle": "#4b2f99"
+      }
+    }
+  ],
+
+  // Tap-to-add stickers on the receipt card
+  stickers: {
+    emoji: ["🐴", "🦄", "🥕", "🍎", "🏆", "🥇", "🎀", "💖", "✨", "🌸", "🌈", "⭐", "🍀", "👢", "💩", "🫶"],
+    text: ["BEST IN SHOW", "HAY QUEEN", "NO REFUNDS", "MUD SEASON", "SPOOKED", "10/10 NEIGH", "BARN RAT", "CARROT TAX"],
+    textColors: ["#d4577f", "#2c5aa8", "#5f9e4a", "#e0a020", "#7a3d9e", "#c8433f"]
   },
 
   // 🎲 show name = first + middle + last

@@ -201,17 +201,28 @@ h1 {
   height: 640px;
   overflow: hidden;
   transform-origin: 0 0;
-  background: linear-gradient(165deg, #f7d3da 0%, #f6e5cd 55%, #e8d0b2 100%);
+  /* defaults = "Classic Barn"; themes in config.js override these */
+  --card-bg: linear-gradient(165deg, #f7d3da 0%, #f6e5cd 55%, #e8d0b2 100%);
+  --plank: linear-gradient(90deg, #4a2c18 0%, #7a4c2c 7%, #8d5c36 50%, #74472a 93%, #4a2c18 100%);
+  --sill: #2e1b0f;
+  --plate: linear-gradient(160deg, #8f6c1e 0%, #f3d98a 22%, #c79b3a 45%, #f6e3a1 62%, #a57b25 82%, #7a5814 100%);
+  --plate-edge: #6b4e12;
+  --plate-ink: #3b2905;
+  --paper: #fffdf5;
+  --ink: #2b1d0e;
+  --faint: #a08b75;
+  --handle: #3b2416;
+  background: var(--card-bg);
   font-family: "Courier Prime", "Courier New", monospace;
-  color: #2b1d0e;
+  color: var(--ink);
 }
 .card-bg { position: absolute; top: 0; left: 0; width: 360px; height: 640px; display: none; }
 .card-tint { position: absolute; top: 0; left: 0; width: 360px; height: 640px; display: none; background: linear-gradient(180deg, rgba(25,14,8,.15), rgba(25,14,8,.5)); }
 .card.has-photo .card-bg, .card.has-photo .card-tint { display: block; }
 
 .door { position: absolute; top: 0; left: 0; width: 360px; height: 124px; display: flex; }
-.plank { flex: 1; background: linear-gradient(90deg, #4a2c18 0%, #7a4c2c 7%, #8d5c36 50%, #74472a 93%, #4a2c18 100%); }
-.door-sill { position: absolute; left: 0; bottom: 0; width: 360px; height: 9px; background: linear-gradient(180deg, #3d2515, #24150b); }
+.plank { flex: 1; background: var(--plank); }
+.door-sill { position: absolute; left: 0; bottom: 0; width: 360px; height: 9px; background: var(--sill); }
 
 .plate {
   position: absolute;
@@ -220,8 +231,8 @@ h1 {
   width: 272px;
   height: 88px;
   border-radius: 8px;
-  border: 2px solid #6b4e12;
-  background: linear-gradient(160deg, #8f6c1e 0%, #f3d98a 22%, #c79b3a 45%, #f6e3a1 62%, #a57b25 82%, #7a5814 100%);
+  border: 2px solid var(--plate-edge);
+  background: var(--plate);
   box-shadow: 0 3px 0 #3a2a08, 0 6px 12px rgba(0,0,0,.45);
   display: flex;
   flex-direction: column;
@@ -229,7 +240,7 @@ h1 {
   justify-content: center;
   padding: 6px 22px;
   text-align: center;
-  color: #3b2905;
+  color: var(--plate-ink);
 }
 .plate::before {
   content: "";
@@ -284,7 +295,7 @@ h1 {
 .paper {
   height: 320px;
   padding: 6px 16px 10px;
-  background: #fffdf5;
+  background: var(--paper);
   display: flex;
   flex-direction: column;
   font-size: 11px;
@@ -293,16 +304,16 @@ h1 {
 }
 .r-title { text-align: center; font-weight: 700; font-size: 14px; line-height: 19px; letter-spacing: .06em; }
 .r-center { text-align: center; white-space: nowrap; overflow: hidden; }
-.r-rule { white-space: nowrap; overflow: hidden; color: #9c8873; }
+.r-rule { white-space: nowrap; overflow: hidden; color: var(--faint); }
 .r-line { display: flex; align-items: baseline; white-space: nowrap; }
 .r-line .l { flex: 0 0 auto; max-width: 62%; overflow: hidden; }
-.r-line .dots { flex: 1 1 0; min-width: 8px; overflow: hidden; padding: 0 3px; color: #a8957f; }
+.r-line .dots { flex: 1 1 0; min-width: 8px; overflow: hidden; padding: 0 3px; color: var(--faint); }
 .r-line .v { flex: 0 0 auto; max-width: 50%; overflow: hidden; font-weight: 700; }
 .r-total { font-size: 13px; line-height: 19px; font-weight: 700; }
 .r-bottom { margin-top: auto; }
 .r-footer { text-align: center; font-size: 10.5px; line-height: 14px; padding: 2px 0 6px; }
 .barcode { display: flex; justify-content: center; height: 22px; }
-.barcode i { display: block; height: 22px; background: #2b1d0e; }
+.barcode i { display: block; height: 22px; background: var(--ink); }
 
 .rosette { position: absolute; left: 120px; top: 452px; width: 120px; height: 156px; }
 .card-handle {
@@ -314,11 +325,122 @@ h1 {
   font-weight: 700;
   font-size: 13px;
   letter-spacing: .06em;
-  color: #3b2416;
+  color: var(--handle);
 }
 .card.has-photo .card-handle { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
 
+.rosette.wiggle { animation: wiggle .6s ease-in-out; }
+
+/* print-in on reveal (finished long before anyone taps Download) */
+.card.printing .receipt { animation: print 1s cubic-bezier(.2,.8,.2,1) both; }
+.card.printing .rosette { animation: stamp .5s .9s cubic-bezier(.3,1.6,.5,1) both; }
+
+/* ---------- Stickers ---------- */
+.sticker-layer { position: absolute; top: 0; left: 0; width: 360px; height: 640px; pointer-events: none; }
+.sticker {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  line-height: 1;
+  white-space: nowrap;
+}
+.sticker.emoji { font-size: 44px; }
+.sticker.label {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,.25);
+}
+.sticker.selected { outline: 2px dashed rgba(212, 87, 127, .9); outline-offset: 3px; border-radius: 8px; }
+.sticker.dragging { cursor: grabbing; }
+
+/* ---------- Editor ---------- */
+.editor { width: 100%; max-width: 400px; }
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+}
+.tab { border: 0; background: none; padding: 9px 4px; border-radius: 10px; font-weight: 800; font-size: 14px; }
+.tab[aria-selected="true"] { background: var(--accent); color: #fff; }
+.tab-panel { padding: 12px 0 0; }
+.hint { font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; }
+
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.swatch { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.15; }
+.swatch i {
+  display: block;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--line);
+  transition: transform .15s;
+}
+.swatch[aria-pressed="true"] { color: var(--ink); }
+.swatch[aria-pressed="true"] i { box-shadow: 0 0 0 3px var(--accent); transform: scale(1.06); }
+
+.sticker-tray { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.tray-emoji { border: 0; background: var(--surface); border-radius: 10px; font-size: 24px; padding: 6px 0; line-height: 1.1; }
+.tray-emoji:active { transform: scale(.9); }
+.tray-labels { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tray-label { border: 0; border-radius: 8px; padding: 6px 9px; font-weight: 800; font-size: 12px; color: #fff; }
+.sticker-tools { display: grid; grid-template-columns: repeat(5, 1fr) 1.6fr; gap: 6px; margin-top: 10px; }
+.sticker-tools button {
+  border: 2px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 8px 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+.sticker-tools button:disabled { opacity: .35; cursor: default; }
+.photo-row { display: flex; gap: 8px; }
+.photo-row .btn { flex: 1; }
+.card-frame.editing { touch-action: none; } /* lets pinch reach the sticker instead of zooming the page */
+.choices.quick { margin-bottom: 8px; }
+
+/* ---------- Chat progress ---------- */
+.progress { position: relative; height: 4px; background: var(--line); }
+.progress-bar { height: 100%; width: 0; background: var(--accent); transition: width .4s ease; }
+.progress-horse {
+  position: absolute;
+  top: -9px;
+  left: 0;
+  font-size: 16px;
+  line-height: 1;
+  transform: translateX(-50%) scaleX(-1);
+  transition: left .4s ease;
+}
+
+/* ---------- Confetti ---------- */
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
+.confetti span {
+  position: absolute;
+  top: -40px;
+  font-size: 24px;
+  animation: fall var(--dur, 2.4s) cubic-bezier(.3,.6,.6,1) forwards;
+}
+
 /* ---------- Motion ---------- */
+@keyframes wiggle { 20% { transform: rotate(-10deg) scale(1.06); } 50% { transform: rotate(8deg); } 80% { transform: rotate(-4deg); } }
+@keyframes print { from { transform: translateY(-40px); opacity: 0; } }
+@keyframes stamp { from { transform: scale(2.2) rotate(-20deg); opacity: 0; } }
+@keyframes fall {
+  to { transform: translate(var(--dx, 0), 110vh) rotate(var(--rot, 360deg)); opacity: .9; }
+}
 @keyframes bob { 50% { transform: translateY(-8px) rotate(-3deg); } }
 @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.97); } }
 @keyframes blink { 50% { opacity: .25; } }

@@ -5,6 +5,7 @@ Your horse texts you a few questions, then prints your year as a receipt, with a
 - Plain HTML/CSS/JS. No build step, no backend, no login, no API keys.
 - Mobile-first. Uploaded photos stay in the browser and are never sent anywhere.
 - Two question paths: **Rider** and **Horse lover from afar**, each with its own ranks.
+- 5 card themes, draggable and pinchable stickers, a "Surprise me" button and confetti.
 
 ```
 index.html   page structure (start → chat → result)
@@ -71,6 +72,15 @@ ranks: [
 ]
 ```
 Your rank is the one with the highest `min` that your total score reaches. `color` (6-digit hex) sets the rosette colour. If you change the points, keep the thresholds in line with the maximum score, which is noted in a comment above each `ranks` list.
+
+### Number quick-picks
+Add `quick: [0, 1, 3, 5, 10]` to a `number` question to show tap-to-answer chips above the input. People can still type their own number.
+
+### Themes
+`themes` is a list of card colour schemes, and the first one is the default. Each has a `name`, a `swatch` (CSS background for the picker dot) and `vars`: CSS values for the card background, door planks, nameplate metal, paper and ink. Copy one and change the colours to make your own.
+
+### Stickers
+`stickers.emoji` and `stickers.text` set what's in the sticker tray. `textColors` cycles through the label colours. People tap to add a sticker, drag to move it, pinch to resize and rotate it, or use the ➖ ➕ ↺ ↻ 🗑️ buttons. On desktop, Delete removes the selected sticker.
 
 ### Footers and show names
 `footers` is a list of jokes, and one is picked at random for each receipt. Keep each one under about 80 characters so it fits on two lines. `showNames` builds a name from `first + middle + last`.

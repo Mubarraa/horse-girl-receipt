@@ -37,6 +37,7 @@
         <div class="chat-status" id="chat-status">online</div>
       </div>
     </header>
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div><span class="progress-horse" id="progress-horse">🐎</span></div>
     <div class="messages" id="messages" aria-live="polite"></div>
     <div class="reply" id="reply"></div>
   </section>
@@ -83,19 +84,52 @@
 
         <img class="rosette" id="rosette" alt="">
         <div class="card-handle" id="card-handle">@ragallops</div>
+        <div class="sticker-layer" id="sticker-layer"></div>
+      </div>
+    </div>
+
+    <div class="editor">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" type="button" data-tab="theme" aria-selected="true">🎨 Theme</button>
+        <button class="tab" role="tab" type="button" data-tab="stickers" aria-selected="false">✨ Stickers</button>
+        <button class="tab" role="tab" type="button" data-tab="photo" aria-selected="false">📷 Photo</button>
+      </div>
+
+      <div class="tab-panel" id="tab-theme" role="tabpanel">
+        <div class="swatches" id="swatches"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-stickers" role="tabpanel" hidden>
+        <div class="sticker-tray" id="sticker-tray"></div>
+        <div class="sticker-tools" id="sticker-tools">
+          <button type="button" data-act="smaller" aria-label="Smaller">➖</button>
+          <button type="button" data-act="bigger" aria-label="Bigger">➕</button>
+          <button type="button" data-act="left" aria-label="Rotate left">↺</button>
+          <button type="button" data-act="right" aria-label="Rotate right">↻</button>
+          <button type="button" data-act="delete" aria-label="Delete sticker">🗑️</button>
+          <button type="button" data-act="clear" class="wide">Clear all</button>
+        </div>
+        <p class="hint">Tap a sticker to add it. Drag to move it, pinch to resize and rotate.</p>
+      </div>
+
+      <div class="tab-panel" id="tab-photo" role="tabpanel" hidden>
+        <div class="photo-row">
+          <label class="btn" for="photo-input">📷 Add horse photo</label>
+          <input type="file" id="photo-input" accept="image/*" hidden>
+          <button class="btn" id="photo-remove" type="button" hidden>✖️ Remove</button>
+        </div>
+        <p class="hint">Your photo is blurred and used as the background. It stays on your device.</p>
       </div>
     </div>
 
     <div class="actions">
       <button class="btn primary" id="download" type="button">⬇️ Download image</button>
       <button class="btn" id="share" type="button" hidden>📤 Share</button>
-      <label class="btn" for="photo-input">📷 Add horse photo</label>
-      <input type="file" id="photo-input" accept="image/*" hidden>
-      <button class="btn" id="photo-remove" type="button" hidden>✖️ Remove photo</button>
+      <button class="btn" id="surprise" type="button">🎲 Surprise me</button>
       <button class="btn" id="new-footer" type="button">🔁 New footer</button>
       <button class="btn" id="restart" type="button">↩️ Start over</button>
     </div>
-    <p class="fineprint">Your photo stays on your device. It's never uploaded.</p>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
   </section>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>

@@ -5,14 +5,20 @@
   const C = window.RECEIPT_CONFIG;
   const $ = (sel) => document.querySelector(sel);
   const CARD_W = 360, CARD_H = 640, EXPORT_W = 1080; // 3x → 1080x1920
-  const PAPER = "#fffdf5", INK = "#2b1d0e";
+  const INK = "#2b1d0e";
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  const state = { path: null, i: 0, answers: {}, run: 0, footer: "" };
+  const state = { path: null, i: 0, answers: {}, run: 0, footer: "", theme: null };
 
   // ---------- helpers ----------
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const cardVar = (name) => getComputedStyle($("#card")).getPropertyValue(name).trim();
+
+  function buzz() {
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch { /* not supported */ }
+  }
 
   function hash(str) {
     let h = 2166136261;
@@ -141,11 +147,18 @@
     state.answers = {};
     $("#messages").replaceChildren();
     $("#reply").replaceChildren();
+    setProgress();
     show("screen-chat");
     for (const line of state.path.intro || []) {
       if (!(await horseSays(fill(line), run))) return;
     }
     askNext(run);
+  }
+
+  function setProgress() {
+    const pct = Math.min(100, (state.i / state.path.questions.length) * 100);
+    $("#progress-bar").style.width = `${pct}%`;
+    $("#progress-horse").style.left = `clamp(10px, ${pct}%, calc(100% - 10px))`;
   }
 
   async function askNext(run) {
@@ -170,6 +183,19 @@
       });
       box.append(wrap);
       return;
+    }
+
+    if (q.quick) {
+      const wrap = el("div", "choices quick");
+      q.quick.forEach((n, i) => {
+        const label = n.toLocaleString("en-GB");
+        const b = el("button", "chip", label);
+        b.type = "button";
+        b.style.animationDelay = `${i * 40}ms`;
+        b.addEventListener("click", () => answer(q, { value: n }, label, run));
+        wrap.append(b);
+      });
+      box.append(wrap);
     }
 
     const form = el("form", "reply-form");
@@ -221,12 +247,14 @@
 
   async function answer(q, ans, display, run) {
     if (run !== state.run) return;
+    buzz();
     $("#reply").replaceChildren();
     userSays(display);
     record(q, ans);
+    state.i++;
+    setProgress();
     const reply = (ans.option && ans.option.reply) || (typeof q.reply === "function" ? q.reply(ans.value) : q.reply);
     if (reply && !(await horseSays(fill(reply), run))) return;
-    state.i++;
     askNext(run);
   }
 
@@ -244,6 +272,193 @@
     state.footer = pick(C.footers);
     fitCard();
     await renderCard();
+    const card = $("#card");
+    card.classList.remove("printing");
+    void card.offsetWidth; // restart the animation
+    card.classList.add("printing");
+    setTimeout(() => card.classList.remove("printing"), 1600);
+    setTimeout(() => confetti(), 900);
+  }
+
+  function confetti(count = 28) {
+    if (reduceMotion) return;
+    const box = $("#confetti");
+    const bits = ["🥕", "🐴", "✨", "🎀", "🍎", "💖", "⭐"];
+    for (let n = 0; n < count; n++) {
+      const s = el("span", null, pick(bits));
+      s.style.left = `${Math.random() * 100}vw`;
+      s.style.fontSize = `${18 + Math.random() * 16}px`;
+      s.style.animationDelay = `${Math.random() * 0.5}s`;
+      s.style.setProperty("--dx", `${Math.random() * 160 - 80}px`);
+      s.style.setProperty("--rot", `${Math.random() * 720 - 360}deg`);
+      s.style.setProperty("--dur", `${1.8 + Math.random() * 1.6}s`);
+      s.addEventListener("animationend", () => s.remove());
+      box.append(s);
+    }
+  }
+
+  // ---------- themes ----------
+  function initThemes() {
+    const box = $("#swatches");
+    for (const t of C.themes) {
+      const b = el("button", "swatch");
+      b.type = "button";
+      b.dataset.theme = t.id;
+      const dot = el("i");
+      dot.style.background = t.swatch;
+      b.append(dot, el("span", null, t.name));
+      b.addEventListener("click", () => { applyTheme(t.id); buzz(); });
+      box.append(b);
+    }
+    applyTheme(C.themes[0].id);
+  }
+
+  function applyTheme(id) {
+    const t = C.themes.find((x) => x.id === id) || C.themes[0];
+    state.theme = t.id;
+    const card = $("#card");
+    for (const [k, v] of Object.entries(t.vars)) card.style.setProperty(k, v);
+    document.querySelectorAll(".swatch").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === t.id)));
+    $("#zig-top").src = zigzag(false);
+    $("#zig-bottom").src = zigzag(true);
+  }
+
+  // ---------- stickers ----------
+  // Positions are in card pixels (360x640) so they export 1:1.
+  const stickerData = new WeakMap();
+  const gesture = { sticker: null, selected: null, pointers: new Map(), start: null, startPts: null };
+
+  function placeSticker(s) {
+    const d = stickerData.get(s);
+    s.style.left = `${d.x}px`;
+    s.style.top = `${d.y}px`;
+    s.style.transform = `translate(-50%, -50%) rotate(${d.rot}deg) scale(${d.scale})`;
+  }
+
+  function addSticker(content, kind, color) {
+    const s = el("div", `sticker ${kind}`, content);
+    if (color) s.style.background = color;
+    stickerData.set(s, {
+      x: 70 + Math.random() * 220,
+      y: 170 + Math.random() * 280,
+      rot: Math.round(Math.random() * 30 - 15),
+      scale: 1,
+    });
+    placeSticker(s);
+    $("#sticker-layer").append(s);
+    selectSticker(s);
+    buzz();
+    return s;
+  }
+
+  function selectSticker(s) {
+    gesture.selected = s;
+    document.querySelectorAll(".sticker").forEach((x) => x.classList.toggle("selected", x === s));
+    $("#card-frame").classList.toggle("editing", !!s);
+    const has = !!s;
+    document.querySelectorAll("#sticker-tools button").forEach((b) => {
+      b.disabled = b.dataset.act === "clear" ? !$("#sticker-layer").children.length : !has;
+    });
+  }
+
+  function clearStickers() {
+    $("#sticker-layer").replaceChildren();
+    selectSticker(null);
+  }
+
+  function beginGesture(s) {
+    gesture.sticker = s;
+    gesture.start = { ...stickerData.get(s) };
+    gesture.startPts = [...gesture.pointers.values()].map((p) => ({ ...p }));
+  }
+
+  function onCardPointerDown(e) {
+    const s = e.target.closest(".sticker");
+    if (s) {
+      e.preventDefault();
+      if (gesture.sticker && gesture.sticker !== s) gesture.pointers.clear();
+      $("#sticker-layer").append(s); // bring to front
+      selectSticker(s);
+      s.classList.add("dragging");
+    } else if (!gesture.sticker) {
+      selectSticker(null);
+      return;
+    }
+    // a second finger anywhere on the card joins the gesture (pinch)
+    gesture.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    beginGesture(s || gesture.sticker);
+  }
+
+  function onPointerMove(e) {
+    if (!gesture.sticker || !gesture.pointers.has(e.pointerId)) return;
+    gesture.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const d = stickerData.get(gesture.sticker);
+    const k = $("#card").getBoundingClientRect().width / CARD_W;
+    const now = [...gesture.pointers.values()], was = gesture.startPts, st = gesture.start;
+    const mid = (p) => p.length > 1 ? { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 } : p[0];
+    const m0 = mid(was), m1 = mid(now);
+    d.x = clamp(st.x + (m1.x - m0.x) / k, 0, CARD_W);
+    d.y = clamp(st.y + (m1.y - m0.y) / k, 0, CARD_H);
+    if (now.length > 1 && was.length > 1) {
+      const dist = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
+      const ang = (a, b) => Math.atan2(b.y - a.y, b.x - a.x);
+      d.scale = clamp(st.scale * dist(now[0], now[1]) / dist(was[0], was[1]), 0.4, 4);
+      d.rot = st.rot + (ang(now[0], now[1]) - ang(was[0], was[1])) * 180 / Math.PI;
+    }
+    placeSticker(gesture.sticker);
+  }
+
+  function onPointerUp(e) {
+    if (!gesture.pointers.delete(e.pointerId)) return;
+    if (gesture.pointers.size) return beginGesture(gesture.sticker);
+    if (gesture.sticker) gesture.sticker.classList.remove("dragging");
+    gesture.sticker = null;
+  }
+
+  function initStickers() {
+    const tray = $("#sticker-tray");
+    for (const e of C.stickers.emoji) {
+      const b = el("button", "tray-emoji", e);
+      b.type = "button";
+      b.addEventListener("click", () => addSticker(e, "emoji"));
+      tray.append(b);
+    }
+    const labels = el("div", "tray-labels");
+    C.stickers.text.forEach((t, n) => {
+      const color = C.stickers.textColors[n % C.stickers.textColors.length];
+      const b = el("button", "tray-label", t);
+      b.type = "button";
+      b.style.background = color;
+      b.addEventListener("click", () => addSticker(t, "label", color));
+      labels.append(b);
+    });
+    tray.append(labels);
+
+    $("#sticker-tools").addEventListener("click", (e) => {
+      const act = e.target.closest("button") && e.target.closest("button").dataset.act;
+      const s = gesture.selected;
+      if (act === "clear") return clearStickers();
+      if (!act || !s) return;
+      if (act === "delete") { s.remove(); return selectSticker(null); }
+      const d = stickerData.get(s);
+      if (act === "bigger") d.scale = Math.min(4, d.scale * 1.2);
+      if (act === "smaller") d.scale = Math.max(0.4, d.scale / 1.2);
+      if (act === "left") d.rot -= 15;
+      if (act === "right") d.rot += 15;
+      placeSticker(s);
+    });
+
+    $("#card").addEventListener("pointerdown", onCardPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+    document.addEventListener("keydown", (e) => {
+      if ((e.key === "Delete" || e.key === "Backspace") && gesture.selected && !e.target.closest("input")) {
+        gesture.selected.remove();
+        selectSticker(null);
+      }
+    });
+    selectSticker(null);
   }
 
   function fitCard() {
@@ -305,8 +520,6 @@
     $("#card-handle").textContent = C.handle;
     drawBarcode(order + horse);
 
-    $("#zig-top").src = zigzag(false);
-    $("#zig-bottom").src = zigzag(true);
     const ros = $("#rosette");
     ros.src = drawRosette(rank, score);
     ros.alt = `Rosette: ${rank.title}, ${score} points`;
@@ -332,7 +545,7 @@
     c.width = w * S; c.height = h * S;
     const ctx = c.getContext("2d");
     ctx.scale(S, S);
-    ctx.fillStyle = PAPER;
+    ctx.fillStyle = cardVar("--paper") || "#fffdf5";
     ctx.beginPath();
     const base = down ? 0 : h, tip = down ? h : 0;
     ctx.moveTo(0, base);
@@ -518,7 +731,10 @@
       logging: false,
       onclone: (doc) => {
         // render the unscaled 360x640 card regardless of on-screen zoom
-        doc.getElementById("card").style.transform = "none";
+        const card = doc.getElementById("card");
+        card.style.transform = "none";
+        card.classList.remove("printing");
+        card.querySelectorAll(".selected, .wiggle").forEach((n) => n.classList.remove("selected", "wiggle"));
         const f = doc.getElementById("card-frame");
         f.style.width = `${CARD_W}px`;
         f.style.height = `${CARD_H}px`;
@@ -590,13 +806,42 @@
       $("#photo-remove").hidden = true;
     });
 
-    $("#new-footer").addEventListener("click", () => {
+    const newFooter = () => {
       const others = C.footers.filter((f) => f !== state.footer);
       state.footer = pick(others.length ? others : C.footers);
       $("#r-footer").textContent = state.footer;
+    };
+    $("#new-footer").addEventListener("click", newFooter);
+
+    $("#surprise").addEventListener("click", () => {
+      const others = C.themes.filter((t) => t.id !== state.theme);
+      applyTheme(pick(others.length ? others : C.themes).id);
+      newFooter();
+      clearStickers();
+      addSticker(pick(C.stickers.emoji), "emoji");
+      addSticker(pick(C.stickers.emoji), "emoji");
+      const n = Math.floor(Math.random() * C.stickers.text.length);
+      addSticker(C.stickers.text[n], "label", C.stickers.textColors[n % C.stickers.textColors.length]);
+      selectSticker(null);
+      confetti(14);
     });
 
-    const restart = () => { state.run++; show("screen-start"); };
+    $("#rosette").addEventListener("click", () => {
+      const r = $("#rosette");
+      r.classList.remove("wiggle");
+      void r.offsetWidth;
+      r.classList.add("wiggle");
+      buzz();
+      confetti(12);
+    });
+    $("#rosette").addEventListener("animationend", (e) => e.target.classList.remove("wiggle"));
+
+    document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+      document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = p.id !== `tab-${tab.dataset.tab}`; });
+    }));
+
+    const restart = () => { state.run++; clearStickers(); show("screen-start"); };
     $("#restart").addEventListener("click", restart);
     $("#chat-back").addEventListener("click", restart);
     window.addEventListener("resize", () => { if ($("#screen-result").classList.contains("active")) fitCard(); });
@@ -617,6 +862,8 @@
   }
 
   initStart();
+  initThemes();
+  initStickers();
   initResult();
   maybeDemo();
 })();
