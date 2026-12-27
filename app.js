@@ -520,7 +520,8 @@
     const title = $("#r-rank-title");
     title.textContent = rank.title;
     title.style.color = shade(rank.color, -0.3); // darkened so yellow still reads on paper
-    fitText(title, 24, 12);
+    fitText(title, 22, 12);
+    drawLadder(rank, score);
     $("#r-footer").textContent = state.footer;
     $("#card-handle").textContent = C.handle;
     drawBarcode(order + horse);
@@ -528,6 +529,31 @@
     const ros = $("#rosette");
     ros.src = drawRosette(rank, score);
     ros.alt = `Rosette: ${rank.title}, ${score} points`;
+  }
+
+  // Row of pips, one per rank, in rosette colours; yours is ringed.
+  function drawLadder(rank, score) {
+    const ranks = [...state.path.ranks].sort((x, y) => x.min - y.min);
+    const at = ranks.indexOf(rank);
+    const box = $("#ladder");
+    box.replaceChildren();
+    ranks.forEach((r, n) => {
+      if (n) {
+        const rung = el("i", "rung");
+        if (n <= at) rung.style.background = r.color;
+        box.append(rung);
+      }
+      const pip = el("i", n === at ? "pip current" : "pip");
+      pip.style.borderColor = n === at ? "" : r.color;
+      if (n <= at) pip.style.background = r.color;
+      box.append(pip);
+    });
+    const next = ranks[at + 1];
+    const line = $("#ladder-next");
+    line.textContent = next
+      ? `RANK ${at + 1}/${ranks.length} · ${next.min - score} ${next.min - score === 1 ? "PT" : "PTS"} TO ${next.title.toUpperCase()}`
+      : `RANK ${ranks.length}/${ranks.length} · TOP OF THE STABLE 🏆`;
+    fitText(line, 9, 7);
   }
 
   function drawBarcode(seed) {

@@ -220,16 +220,16 @@ h1 {
 .card-tint { position: absolute; top: 0; left: 0; width: 360px; height: 640px; display: none; background: linear-gradient(180deg, rgba(25,14,8,.15), rgba(25,14,8,.5)); }
 .card.has-photo .card-bg, .card.has-photo .card-tint { display: block; }
 
-.door { position: absolute; top: 0; left: 0; width: 360px; height: 124px; display: flex; }
+.door { position: absolute; top: 0; left: 0; width: 360px; height: 114px; display: flex; }
 .plank { flex: 1; background: var(--plank); }
 .door-sill { position: absolute; left: 0; bottom: 0; width: 360px; height: 9px; background: var(--sill); }
 
 .plate {
   position: absolute;
   left: 44px;
-  top: 15px;
+  top: 12px;
   width: 272px;
-  height: 88px;
+  height: 84px;
   border-radius: 8px;
   border: 2px solid var(--plate-edge);
   background: var(--plate);
@@ -290,10 +290,10 @@ h1 {
 .screw.bl { bottom: 8px; left: 8px; }
 .screw.br { bottom: 8px; right: 8px; }
 
-.receipt { position: absolute; left: 24px; top: 134px; width: 312px; }
+.receipt { position: absolute; left: 24px; top: 122px; width: 312px; }
 .zig { display: block; width: 312px; height: 9px; }
 .paper {
-  height: 320px;
+  height: 332px;
   padding: 6px 16px 10px;
   background: var(--paper);
   display: flex;
@@ -310,23 +310,36 @@ h1 {
 .r-line .dots { flex: 1 1 0; min-width: 8px; overflow: hidden; padding: 0 3px; color: var(--faint); }
 .r-line .v { flex: 0 0 auto; max-width: 50%; overflow: hidden; font-weight: 700; }
 .r-total { font-size: 13px; line-height: 19px; font-weight: 700; }
-.r-rank { text-align: center; padding: 4px 0 0; }
+.r-rank { text-align: center; padding: 3px 0 0; }
 #r-lines { line-height: 14px; }
 .r-rank-label { font-size: 9px; line-height: 12px; font-weight: 700; letter-spacing: .2em; color: var(--faint); }
 .r-rank-title {
   width: 100%;
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 900;
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1.1;
   white-space: nowrap;
   overflow: hidden;
   text-transform: uppercase;
 }
+.ladder { display: flex; align-items: center; justify-content: center; height: 12px; margin: 3px 0 1px; }
+.ladder .pip { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 2px solid; background: var(--paper); }
+.ladder .pip.current { width: 13px; height: 13px; border-color: var(--ink); }
+.ladder .rung { flex: none; width: 24px; height: 2px; background: var(--faint); }
+.ladder-next {
+  width: 100%;
+  font-size: 9px;
+  line-height: 13px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  overflow: hidden;
+}
 .r-bottom { margin-top: auto; }
-.r-footer { text-align: center; font-size: 10.5px; line-height: 14px; padding: 2px 0 6px; }
-.barcode { display: flex; justify-content: center; height: 22px; }
-.barcode i { display: block; height: 22px; background: var(--ink); }
+.r-footer { text-align: center; font-size: 10.5px; line-height: 14px; padding: 1px 0 4px; }
+.barcode { display: flex; justify-content: center; height: 15px; }
+.barcode i { display: block; height: 15px; background: var(--ink); }
 
 .rosette { position: absolute; left: 120px; top: 452px; width: 120px; height: 156px; }
 .card-handle {
