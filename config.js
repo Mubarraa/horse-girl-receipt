@@ -30,6 +30,7 @@ window.RECEIPT_CONFIG = {
   sender: "Your Horse 🐴",           // chat header name
   senderStatus: "online · chewing something",
   startQuestion: "Rider or horse lover from afar?",
+  storeLine: "THE BARN · EST. FOREVER",
   cashier: "YOUR HORSE 🐴",
 
   paths: {
@@ -88,16 +89,6 @@ window.RECEIPT_CONFIG = {
           ]
         },
         {
-          id: "drama", type: "choice", receipt: "MOST DRAMATIC",
-          ask: "my most dramatic moment this year?",
-          options: [
-            { label: "Spooked at a leaf 🍃", receipt: "LEAF SPOOK", points: 10, reply: "it moved. you didn't see it. i did." },
-            { label: "Refused a puddle", receipt: "PUDDLE REFUSAL", points: 10, reply: "it could have been a portal" },
-            { label: "Ignored you on purpose", receipt: "IGNORED YOU", points: 15, reply: "i was busy. eating." },
-            { label: "I'm always perfect", receipt: "ALWAYS PERFECT", points: 5, reply: "finally someone says it 💅" }
-          ]
-        },
-        {
           id: "saddlePads", type: "choice", receipt: "SADDLE PADS",
           ask: "how many saddle pads do you own?",
           options: [
@@ -136,7 +127,7 @@ window.RECEIPT_CONFIG = {
       ],
       extraLines: [],
       outro: ["ok printing your receipt now 🧾", "don't look at the total. actually do"],
-      // max score ≈ 340
+      // max score ≈ 325
       ranks: [
         { min: 0,   title: "Pony Club Probation",  color: "#5f9e4a" },
         { min: 50,  title: "Weekend Warrior",      color: "#e0ba3a" },

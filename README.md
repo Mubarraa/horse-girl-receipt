@@ -62,7 +62,7 @@ Each path (`rider`, `afar`) has a `questions` array. There are three question ty
 | `role` | `"horseName"` goes on the nameplate and `"riderName"` goes under it. Keep one of each per path. |
 | `showNameButton` | Adds the **🎲 Generate a show name** button. |
 
-`extraLines` adds fixed joke lines to the receipt, e.g. `{ label: "HAY IN HAIR", value: "PRICELESS" }`. The paper has room for about 8 line items in total.
+`extraLines` adds fixed joke lines to the receipt, e.g. `{ label: "HAY IN HAIR", value: "PRICELESS" }`. The paper has room for about 7 line items in total.
 
 ### Ranks
 ```js

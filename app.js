@@ -501,6 +501,7 @@
     fitText($("#plate-rider"), 10, 7);
 
     $("#r-title").textContent = `${C.title} ${C.year}`.toUpperCase();
+    $("#r-store").textContent = C.storeLine;
     $("#r-meta").textContent = `${date}  ORDER #${order}`;
     $("#r-cashier").textContent = `CASHIER: ${C.cashier}`;
     document.querySelectorAll(".r-rule").forEach((r) => { r.textContent = "-".repeat(60); });
