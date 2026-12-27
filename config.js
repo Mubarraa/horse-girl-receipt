@@ -99,13 +99,13 @@ window.RECEIPT_CONFIG = {
           ]
         },
         {
-          id: "vetBills", type: "choice", receipt: "VET BILLS",
-          ask: "and my vet bills this year cost you…",
+          id: "boots", type: "choice", receipt: "RIDING BOOTS",
+          ask: "be honest. what state are your riding boots in?",
           options: [
-            { label: "A kidney 🫘", receipt: "1 KIDNEY", points: 40 },
-            { label: "My car (sold it)", receipt: "1 CAR", points: 50 },
-            { label: "Don't ask 🫠", receipt: "DON'T ASK", points: 30 },
-            { label: "Weirdly only £20", receipt: "£20 (MIRACLE)", points: 5, reply: "give it time." }
+            { label: "Polished. Always ✨", receipt: "POLISHED", points: 20, reply: "who are you trying to impress. me? it's working" },
+            { label: "Held together with hope", receipt: "HELD BY HOPE", points: 40, reply: "that zip's been broken since 2019 and we don't talk about it" },
+            { label: "Muck boots count, right?", receipt: "MUCK BOOTS", points: 30, reply: "they count. they've seen things" },
+            { label: "I ride in trainers 😬", receipt: "TRAINERS 😬", points: 50, reply: "your instructor knows. they always know" }
           ]
         },
         {
