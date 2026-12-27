@@ -30,7 +30,6 @@ window.RECEIPT_CONFIG = {
   sender: "Your Horse 🐴",           // chat header name
   senderStatus: "online · chewing something",
   startQuestion: "Rider or horse lover from afar?",
-  storeLine: "THE BARN · EST. FOREVER",
   cashier: "YOUR HORSE 🐴",
 
   paths: {
@@ -69,10 +68,34 @@ window.RECEIPT_CONFIG = {
           ]
         },
         {
-          id: "falls", type: "number", receipt: "TIMES FELL OFF",
-          ask: "how many times did you fall off this year? i won't tell anyone",
-          placeholder: "or type a number", points: { per: 8, max: 80 }, quick: [0, 1, 3, 5, 10],
-          reply: (n) => n === 0 ? "liar. or very boring." : n >= 5 ? "gravity: " + n + ", you: 0 🫡" : "character building ✨"
+          id: "photos", type: "choice", receipt: "PHOTOS OF ME",
+          ask: "how many photos of me are on your phone?",
+          options: [
+            { label: "100", receipt: "100", points: 20, reply: "only 100?? i'm very photogenic" },
+            { label: "1,000", receipt: "1,000", points: 45, reply: "respectable. my good side, i hope" },
+            { label: "My storage is full", receipt: "STORAGE FULL", points: 70, reply: "as it should be 📸" }
+          ]
+        },
+        {
+          id: "scratchySpot", type: "choice", receipt: "SCRATCHY SPOT",
+          ask: "where's my favourite scratchy spot?",
+          options: [
+            { label: "Withers", receipt: "WITHERS", points: 10, reply: "correct 😌 lip wiggle activated" },
+            { label: "Behind the ears", receipt: "BEHIND EARS", points: 8, reply: "acceptable. keep going" },
+            { label: "Under the mane", receipt: "UNDER MANE", points: 8, reply: "ooh yes. there. THERE." },
+            { label: "Chest", receipt: "CHEST", points: 6, reply: "fine. a little to the left" },
+            { label: "I don't know 😳", receipt: "UNKNOWN 😳", points: 0, reply: "after everything we've been through??" }
+          ]
+        },
+        {
+          id: "drama", type: "choice", receipt: "MOST DRAMATIC",
+          ask: "my most dramatic moment this year?",
+          options: [
+            { label: "Spooked at a leaf 🍃", receipt: "LEAF SPOOK", points: 10, reply: "it moved. you didn't see it. i did." },
+            { label: "Refused a puddle", receipt: "PUDDLE REFUSAL", points: 10, reply: "it could have been a portal" },
+            { label: "Ignored you on purpose", receipt: "IGNORED YOU", points: 15, reply: "i was busy. eating." },
+            { label: "I'm always perfect", receipt: "ALWAYS PERFECT", points: 5, reply: "finally someone says it 💅" }
+          ]
         },
         {
           id: "saddlePads", type: "choice", receipt: "SADDLE PADS",
@@ -111,11 +134,9 @@ window.RECEIPT_CONFIG = {
           placeholder: "your name", maxLength: 20
         }
       ],
-      extraLines: [
-        { label: "HAY IN HAIR", value: "PRICELESS" }
-      ],
+      extraLines: [],
       outro: ["ok printing your receipt now 🧾", "don't look at the total. actually do"],
-      // max score ≈ 325
+      // max score ≈ 340
       ranks: [
         { min: 0,   title: "Pony Club Probation",  color: "#5f9e4a" },
         { min: 50,  title: "Weekend Warrior",      color: "#e0ba3a" },
